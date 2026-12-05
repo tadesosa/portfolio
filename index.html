@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tadeo Sosa · Desarrollo de producto con IA</title>
+  <meta name="description" content="Tadeo Sosa construye productos digitales completos con IA: sistemas de gestión, apps web, juegos y landings que llegan a producción. Mendoza, Argentina.">
+  <meta property="og:title" content="Tadeo Sosa · Desarrollo de producto con IA">
+  <meta property="og:description" content="Productos digitales completos, de la idea a producción, con IA como equipo.">
+  <meta property="og:image" content="assets/proyectos/fidelia.webp">
+  <meta name="theme-color" content="#0A0C0F">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function (d) {
+      d.classList.add('js');
+      try {
+        if (!sessionStorage.getItem('ts-boot') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { d.classList.add('booting'); if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; }
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+
+<a class="skip" href="#proyectos">Saltar a los proyectos</a>
+
+<!-- ═══════════ INTRO DE ARRANQUE ═══════════ -->
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot-win">
+    <div class="term-bar"><i></i><i></i><i></i><span>tadeo@portfolio — zsh</span></div>
+    <div class="boot-body" id="boot-body"></div>
+  </div>
+  <button class="boot-skip" id="boot-skip" type="button">saltar intro [esc]</button>
+</div>
+
+<!-- ═══════════ NAV ═══════════ -->
+<header class="nav" id="nav">
+  <a href="#inicio" class="brand" aria-label="Tadeo Sosa, inicio">
+    <span class="brand-mark" aria-hidden="true">&gt;_</span>
+    <span class="brand-name">tadeo-sosa</span>
+  </a>
+  <nav class="nav-links" aria-label="Principal">
+    <a href="#proyectos">Proyectos</a>
+    <a href="#enfoque">Enfoque</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#proceso">Proceso</a>
+  </nav>
+  <span class="status"><i aria-hidden="true"></i>Disponible para proyectos</span>
+  <a href="#contacto" class="btn btn-ink btn-sm nav-cta">./hablemos</a>
+  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <nav aria-label="Menú móvil">
+    <a href="#proyectos"><em>01</em>Proyectos</a>
+    <a href="#enfoque"><em>02</em>Enfoque</a>
+    <a href="#servicios"><em>03</em>Servicios</a>
+    <a href="#proceso"><em>04</em>Proceso</a>
+    <a href="#contacto"><em>05</em>Contacto</a>
+  </nav>
+</div>
+
+<main>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero" id="inicio">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker reveal"><span class="u">tadeo@portfolio</span><span class="p">:~$</span> whoami</p>
+      <h1 class="hero-title reveal">Construyo productos digitales <em>completos</em>, con IA como equipo.<i class="cur" aria-hidden="true"></i></h1>
+      <p class="hero-sub reveal">Sistemas de gestión, apps web, juegos y landings que llegan a producción y se usan. Del primer boceto al deploy, con agentes de IA especializados en cada etapa y criterio de producto en cada decisión.</p>
+      <div class="hero-actions reveal">
+        <a href="#proyectos" class="btn btn-accent">Ver proyectos <span aria-hidden="true">↓</span></a>
+        <a href="#contacto" class="btn btn-line">Contame tu idea</a>
+      </div>
+    </div>
+
+    <figure class="terminal reveal" aria-label="Ejemplo del recorrido de un proyecto, de la idea a producción">
+      <div class="term-bar"><i></i><i></i><i></i><span>nuevo-proyecto — build</span></div>
+      <ol class="term-body" id="term">
+        <li data-k="cmd"><b>$</b> ./build idea --hasta=produccion</li>
+        <li data-k="ok"><b>✓</b> Diseño y prototipo navegable</li>
+        <li data-k="ok"><b>✓</b> Base de datos y cuentas <span>supabase</span></li>
+        <li data-k="ok"><b>✓</b> Interfaz web y celular <span>next.js</span></li>
+        <li data-k="ok"><b>✓</b> Revisión de código y seguridad <span>agente</span></li>
+        <li data-k="ok"><b>✓</b> Pruebas automáticas</li>
+        <li data-k="go"><b>●</b> En producción <span>vercel</span></li>
+      </ol>
+    </figure>
+  </div>
+
+  <div class="wrap facts reveal">
+    <div><b>5</b><span>productos destacados</span></div>
+    <div><b>3</b><span>publicados en la web</span></div>
+    <div><b>Web · PWA · Android · Escritorio</b><span>plataformas entregadas</span></div>
+  </div>
+</section>
+
+<!-- ═══════════ 01 PROYECTOS ═══════════ -->
+<section class="section" id="proyectos">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="prompt reveal"><span class="n">01</span><span class="u">tadeo@portfolio</span><span class="p">:~$</span><span class="c" style="--n:14">ls ~/proyectos</span><i class="cur" aria-hidden="true"></i></p>
+      <h2 class="h2 reveal">Productos reales, <em>en uso.</em></h2>
+      <p class="lead reveal">Cada proyecto resuelve un problema concreto y está construido de punta a punta: diseño, desarrollo, datos, pruebas y publicación.</p>
+    </header>
+
+    <!-- Destacado: Fidelia -->
+    <article class="feature reveal">
+      <div class="feature-media">
+        <a class="browser" href="https://fidelia-v2.vercel.app" target="_blank" rel="noopener" aria-label="Abrir el sitio de Fidelia">
+          <div class="browser-bar"><i></i><i></i><i></i><span>fidelia-v2.vercel.app</span></div>
+          <img src="assets/proyectos/fidelia.webp" alt="Página de inicio de Fidelia: Ordená tu estética y hacé que tus clientes vuelvan" width="1200" height="750" loading="lazy">
+        </a>
+        <div class="phone" aria-label="Reel de marketing de Fidelia, animado por código">
+          <video src="assets/proyectos/reel-fidelia.mp4" poster="assets/proyectos/reel-fidelia.jpg" muted loop playsinline preload="none" data-autoplay></video>
+        </div>
+      </div>
+      <div class="feature-body">
+        <div class="meta"><span class="tag tag-accent">SaaS</span><span class="tag">Producto propio</span></div>
+        <h3>Fidelia</h3>
+        <p class="feature-lead">Sistema de gestión y fidelización para locales de cualquier rubro: ordena el negocio, ayuda a vender y entretiene al público.</p>
+        <ul class="bullets">
+          <li>Un solo sistema para 8 rubros: gastronomía, peluquerías, estética, lavaderos, talleres, kioscos, canchas y más, cada uno con sus pantallas.</li>
+          <li>Tres lados: el local administra, el cliente lleva sus puntos en el celular y los proveedores reciben pedidos.</li>
+          <li>Comandera, mesas que siguen andando sin internet, turnos online, factura electrónica y asistente con IA para consultar el negocio.</li>
+          <li>Juegos en la tele del bar con los clientes jugando desde el celular, y reels de marketing animados por código.</li>
+        </ul>
+        <div class="stack"><span>Next.js</span><span>TypeScript</span><span>Supabase</span><span>Tailwind</span><span>PWA</span><span>Electron</span><span>IA</span></div>
+        <a class="link" href="https://fidelia-v2.vercel.app" target="_blank" rel="noopener">Ver el sitio <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+
+    <!-- Resto de proyectos -->
+    <div class="cards">
+      <article class="card reveal">
+        <div class="win" aria-hidden="true"><i></i><i></i><i></i><span>~/proyectos/neon-bash-arena</span></div>
+        <a class="card-media shot" href="https://neon-bash-arena.vercel.app" target="_blank" rel="noopener" aria-label="Abrir Neon Bash Arena">
+          <img src="assets/proyectos/neon.webp" alt="Pantalla de inicio de Neon Bash Arena" width="1200" height="750" loading="lazy">
+        </a>
+        <div class="card-body">
+          <div class="meta"><span class="tag">Juego</span><span class="tag">Online</span></div>
+          <h3>Neon Bash Arena</h3>
+          <p>Party game de naves neón para 4 jugadores: minijuegos, modo aventura con trofeos, torneo por rondas y partidas online con amigos por código de sala.</p>
+          <div class="stack"><span>React</span><span>Vite</span><span>TypeScript</span><span>Supabase Realtime</span><span>Android</span></div>
+          <a class="link" href="https://neon-bash-arena.vercel.app" target="_blank" rel="noopener">Jugar <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="win" aria-hidden="true"><i></i><i></i><i></i><span>~/proyectos/genesis-lab</span></div>
+        <a class="card-media shot" href="https://genesis-landing-murex.vercel.app" target="_blank" rel="noopener" aria-label="Abrir Génesis Lab">
+          <img src="assets/proyectos/genesis.webp" alt="Página de inicio de Génesis Lab: El arte de crearnos comienza cuando aprendemos a observarnos" width="1200" height="750" loading="lazy">
+        </a>
+        <div class="card-body">
+          <div class="meta"><span class="tag">Landing</span><span class="tag">En desarrollo</span></div>
+          <h3>Génesis Lab</h3>
+          <p>Marca y landing para un laboratorio de evolución personal, con un test de autoconocimiento que devuelve un mapa radar de 10 dimensiones y lleva a los servicios.</p>
+          <div class="stack"><span>Next.js</span><span>TypeScript</span><span>SVG animado</span><span>Vercel</span></div>
+          <a class="link" href="https://genesis-landing-murex.vercel.app" target="_blank" rel="noopener">Ver el sitio <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="win" aria-hidden="true"><i></i><i></i><i></i><span>~/proyectos/che-party</span></div>
+        <div class="card-media art art-party">
+          <img src="assets/proyectos/che-party-logo.svg" alt="Logo de Che Party" width="220" height="220" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="meta"><span class="tag">Juego</span><span class="tag">3D</span></div>
+          <h3>Che Party</h3>
+          <p>Party game argentino de tablero y minijuegos en 3D. La tele muestra el juego y cada jugador usa su celular como control: sin instalar nada y sin internet, solo con el wifi de la casa.</p>
+          <div class="stack"><span>Node.js</span><span>Three.js</span><span>WebSockets</span><span>.exe para Windows</span></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="win" aria-hidden="true"><i></i><i></i><i></i><span>~/proyectos/che-deportes</span></div>
+        <div class="card-media art art-sport" aria-hidden="true">
+          <svg viewBox="0 0 400 250" class="sport-svg">
+            <g fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35"><path d="M60 190 Q200 20 340 120"/><path d="M80 205 Q210 60 330 150" stroke-dasharray="4 6"/></g>
+            <rect x="168" y="70" width="64" height="118" rx="12" fill="none" stroke="currentColor" stroke-width="2"/>
+            <rect x="176" y="82" width="48" height="88" rx="4" fill="currentColor" opacity=".12"/>
+            <circle cx="200" cy="178" r="3" fill="currentColor"/>
+            <g class="waves" fill="none" stroke="currentColor" stroke-width="2"><path d="M246 110 q10 18 0 36"/><path d="M258 100 q16 28 0 56"/><path d="M154 110 q-10 18 0 36"/><path d="M142 100 q-16 28 0 56"/></g>
+            <circle cx="340" cy="120" r="9" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="meta"><span class="tag">Juego</span><span class="tag">Sensores</span></div>
+          <h3>Che Deportes</h3>
+          <p>Deportes con el celular como control de movimiento: bowling, arquería, disc golf, ping pong y espadas, más un juego de mesa. Hasta 8 jugadores frente a la tele.</p>
+          <div class="stack"><span>Three.js</span><span>Física con cannon-es</span><span>Sensores del celular</span><span>WebSockets</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 02 ENFOQUE ═══════════ -->
+<section class="section dark" id="enfoque">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="prompt reveal"><span class="n">02</span><span class="u">tadeo@portfolio</span><span class="p">:~$</span><span class="c" style="--n:26">cat como-trabajo-con-ia.md</span><i class="cur" aria-hidden="true"></i></p>
+      <h2 class="h2 reveal">La IA es el equipo. <em>El criterio, el método.</em></h2>
+      <p class="lead reveal">No es pedirle código a un chat y pegarlo. Cada etapa tiene un agente especializado y reglas claras; yo defino el producto, dirijo el trabajo y valido cada entrega.</p>
+    </header>
+
+    <div class="pipeline reveal" aria-label="Etapas de un proyecto y el agente de IA de cada una">
+      <div class="step"><span class="step-n">01</span><b>Producto</b><small>Qué se construye y para quién</small></div>
+      <div class="step"><span class="step-n">02</span><b>Diseño</b><small>Marca, pantallas y prototipo</small></div>
+      <div class="step"><span class="step-n">03</span><b>Desarrollo</b><small>Agentes de código por área</small></div>
+      <div class="step"><span class="step-n">04</span><b>Revisión</b><small>Agente de calidad y seguridad</small></div>
+      <div class="step step-go"><span class="step-n">05</span><b>Producción</b><small>Deploy, contenido y métricas</small></div>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar reveal">
+        <h3>Agentes especializados</h3>
+        <p>Un agente revisa código y seguridad antes de cada subida; otros arman contenido, prospectan clientes o producen video. Cada uno con su manual y sus límites.</p>
+      </div>
+      <div class="pillar reveal">
+        <h3>Velocidad sin atajos</h3>
+        <p>Prototipos en días, no en meses. Pero con pruebas automáticas, revisión y una vista previa de cada cambio antes de publicarlo.</p>
+      </div>
+      <div class="pillar reveal">
+        <h3>Producto, no solo código</h3>
+        <p>Cada decisión se toma pensando en el negocio y en quien usa la herramienta: que se entienda, que funcione en el celular y que venda.</p>
+      </div>
+      <div class="pillar reveal">
+        <h3>Listo para producción</h3>
+        <p>GitHub, Vercel y Supabase desde el día uno: dominio, base de datos, cuentas de usuario y publicación automática con cada cambio aprobado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 03 SERVICIOS ═══════════ -->
+<section class="section" id="servicios">
+  <div class="wrap">
+    <header class="sec-head sec-head-row">
+      <div>
+        <p class="prompt reveal"><span class="n">03</span><span class="u">tadeo@portfolio</span><span class="p">:~$</span><span class="c" style="--n:20">./servicios --listar</span><i class="cur" aria-hidden="true"></i></p>
+        <h2 class="h2 reveal">Qué puedo <em>construir</em> para vos.</h2>
+      </div>
+      <p class="lead reveal">Desde una landing que convierte hasta un sistema completo con usuarios, pagos y datos.</p>
+    </header>
+
+    <div class="services">
+      <article class="service reveal">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/></svg>
+        <h3>Sistemas y apps web</h3>
+        <p>Paneles de gestión, SaaS, turnos, stock, caja y reportes, con cuentas de usuario y base de datos.</p>
+      </article>
+      <article class="service reveal">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 10h8M8 14h5"/></svg>
+        <h3>Landing pages que venden</h3>
+        <p>Páginas rápidas, con identidad propia y un recorrido pensado para que el visitante termine escribiéndote.</p>
+      </article>
+      <article class="service reveal">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+        <h3>Apps instalables</h3>
+        <p>Web que se instala en el celular (PWA), app para Android y versión de escritorio para Windows.</p>
+      </article>
+      <article class="service reveal">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9h12a3 3 0 0 1 3 3v3a3 3 0 0 1-5.2 2L14 15h-4l-1.8 2A3 3 0 0 1 3 15v-3a3 3 0 0 1 3-3z"/><path d="M8 11v3M6.5 12.5h3M16 12h.01M18 13.5h.01"/></svg>
+        <h3>Juegos y experiencias</h3>
+        <p>Juegos en 3D, multijugador online o local, con el celular como control. Ideales para eventos y locales.</p>
+      </article>
+      <article class="service reveal">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg>
+        <h3>Automatización con IA</h3>
+        <p>Asistentes que consultan tus datos y agentes que se ocupan de tareas repetitivas del negocio.</p>
+      </article>
+      <article class="service reveal">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4-2.5z"/></svg>
+        <h3>Video y motion</h3>
+        <p>Reels y videos de producto animados por código, con cortes al ritmo de la música y la marca bien aplicada.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 04 PROCESO ═══════════ -->
+<section class="section soft" id="proceso">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="prompt reveal"><span class="n">04</span><span class="u">tadeo@portfolio</span><span class="p">:~$</span><span class="c" style="--n:14">cat proceso.md</span><i class="cur" aria-hidden="true"></i></p>
+      <h2 class="h2 reveal">De la idea a producción, <em>sin vueltas.</em></h2>
+    </header>
+    <ol class="process">
+      <li class="reveal"><span>01</span><h3>Entender</h3><p>Una charla para definir el problema, quién lo usa y qué tiene que pasar para que el proyecto sea un éxito.</p></li>
+      <li class="reveal"><span>02</span><h3>Prototipo</h3><p>Una primera versión navegable y publicada, para ver y tocar la idea antes de invertir de más.</p></li>
+      <li class="reveal"><span>03</span><h3>Construir</h3><p>Entregas cortas, cada una con su link de prueba. Vos aprobás y recién ahí se publica.</p></li>
+      <li class="reveal"><span>04</span><h3>Lanzar y crecer</h3><p>Dominio, métricas y mejoras continuas a partir de cómo lo usa la gente de verdad.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═══════════ STACK ═══════════ -->
+<section class="stack-band" aria-label="Tecnologías con las que trabajo">
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>Next.js</span><span>React</span><span>TypeScript</span><span>Node.js</span><span>Supabase</span><span>PostgreSQL</span><span>Tailwind</span><span>Three.js</span><span>WebSockets</span><span>Vercel</span><span>GitHub</span><span>PWA</span><span>Capacitor</span><span>Electron</span><span>Claude</span><span>Gemini</span>
+      <span aria-hidden="true">Next.js</span><span aria-hidden="true">React</span><span aria-hidden="true">TypeScript</span><span aria-hidden="true">Node.js</span><span aria-hidden="true">Supabase</span><span aria-hidden="true">PostgreSQL</span><span aria-hidden="true">Tailwind</span><span aria-hidden="true">Three.js</span><span aria-hidden="true">WebSockets</span><span aria-hidden="true">Vercel</span><span aria-hidden="true">GitHub</span><span aria-hidden="true">PWA</span><span aria-hidden="true">Capacitor</span><span aria-hidden="true">Electron</span><span aria-hidden="true">Claude</span><span aria-hidden="true">Gemini</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 05 CONTACTO ═══════════ -->
+<section class="section dark contact" id="contacto">
+  <div class="wrap">
+    <p class="prompt reveal"><span class="n">05</span><span class="u">tadeo@portfolio</span><span class="p">:~$</span><span class="c" style="--n:21">./contactar --a tadeo</span><i class="cur" aria-hidden="true"></i></p>
+    <h2 class="contact-title reveal">¿Tenés una idea?<br><em>Hagámosla real.</em></h2>
+    <p class="lead reveal">Contame qué querés construir y te respondo con un primer plan y los tiempos.</p>
+    <div class="contact-actions reveal" id="contact-actions">
+      <a class="btn btn-accent" data-contact="whatsapp" hidden>Escribime por WhatsApp <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-line-light" data-contact="email" hidden>Mandame un email</a>
+      <a class="btn btn-line-light" href="https://github.com/tadesosa" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-row">
+    <span>© 2026 Tadeo Sosa · exit 0</span>
+    <span>Desarrollo de producto con IA · Mendoza, Argentina</span>
+    <a href="#inicio">cd ~ ↑</a>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
