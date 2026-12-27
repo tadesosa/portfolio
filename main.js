@@ -1,160 +1,90 @@
-/* Tadeo Sosa · Portfolio — interacciones */
+import { BIZ, NEEDS } from './data.js';
+import { createScreen, W, H } from './screen.js';
 
-/* ── Datos de contacto ──────────────────────────────────────
-   Completá estos dos valores y los botones aparecen solos.
-   whatsapp: solo números con código de país, ej. '5492611234567'
-   email: 'tu@correo.com'                                       */
-const CONTACTO = {
-  whatsapp: '',
-  email: '',
-};
+const WHATSAPP = '5492617118500'; // solo números, con código de país
+const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
 
-(() => {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const screen = createScreen();
+screen.still(calm);
+const st = { biz: 'barber', need: 'book', name: '', other: '', lang: 'es' };
+const TITLE = { es: document.title, en: 'Tadeo Sosa: apps, websites and systems for your business' };
 
-  /* Contacto */
-  const wa = document.querySelector('[data-contact="whatsapp"]');
-  const em = document.querySelector('[data-contact="email"]');
-  if (CONTACTO.whatsapp && wa) {
-    const msg = encodeURIComponent('Hola Tadeo, vi tu portfolio y quiero contarte una idea.');
-    wa.href = `https://wa.me/${CONTACTO.whatsapp}?text=${msg}`;
-    wa.target = '_blank'; wa.rel = 'noopener'; wa.hidden = false;
-  }
-  if (CONTACTO.email && em) { em.href = `mailto:${CONTACTO.email}`; em.hidden = false; }
+/* ── Frase, color y mensaje ── */
+const phrase = () => st.biz === 'other' && st.other ? (st.lang === 'es' ? `un negocio de ${st.other}` : `a ${st.other} business`) : BIZ[st.biz][st.lang].phrase;
+function message() {
+  const n = st.name ? (st.lang === 'es' ? ` que se llama ${st.name}` : ` called ${st.name}`) : '';
+  return st.lang === 'es'
+    ? `Hola Tadeo, tengo ${phrase()}${n} y quiero ${NEEDS[st.need].es}. ¿Cómo lo harías?`
+    : `Hi Tadeo, I run ${phrase()}${n} and I want ${NEEDS[st.need].en}. How would you build it?`;
+}
+const waLink = m => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}`;
+let edited = false;
 
-  /* Nav con fondo al bajar */
-  const nav = document.getElementById('nav');
-  let raf = 0;
-  const onScroll = () => {
-    if (raf) return;
-    raf = requestAnimationFrame(() => { nav.classList.toggle('scrolled', scrollY > 24); raf = 0; });
-  };
-  addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+function sync(assemble) {
+  const b = BIZ[st.biz], root = document.documentElement;
+  root.style.setProperty('--biz', b.bg); root.style.setProperty('--biz-ink', b.ink);
+  $('meta[name=theme-color]').content = b.bg;
+  $('#biz-text').textContent = phrase();
+  $('#need-text').textContent = NEEDS[st.need][st.lang];
+  $('#other-field').hidden = st.biz !== 'other';
+  $$('[data-wa]').forEach(a => { a.href = waLink(message()); });
+  if (!edited) $('#msg').value = message();
+  screen.set({ biz: st.biz, need: st.need, lang: st.lang, name: st.name }, assemble);
+  const gl = $('canvas.gl');
+  if (gl) gl.setAttribute('aria-label', st.lang === 'es' ? `App de ejemplo para ${phrase()}: ${NEEDS[st.need].es}` : `Sample app for ${phrase()}: ${NEEDS[st.need].en}`);
+}
 
-  /* Menú móvil */
-  const burger = document.getElementById('burger');
-  const drawer = document.getElementById('drawer');
-  const setMenu = (open) => {
-    burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-    drawer.classList.toggle('open', open);
-    drawer.setAttribute('aria-hidden', String(!open));
-    document.body.style.overflow = open ? 'hidden' : '';
-  };
-  burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
-  drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
-  addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+function fill() {
+  $('#biz').innerHTML = Object.entries(BIZ).map(([k, b]) => `<option value="${k}">${b[st.lang].opt}</option>`).join('');
+  $('#need').innerHTML = Object.entries(NEEDS).map(([k, n]) => `<option value="${k}">${n[st.lang][0].toUpperCase() + n[st.lang].slice(1)}</option>`).join('');
+  $('#biz').value = st.biz; $('#need').value = st.need;
+}
 
-  /* Aparición escalonada */
-  const reveals = document.querySelectorAll('.reveal');
-  const count = new Map();
-  reveals.forEach((el) => {
-    const i = count.get(el.parentElement) || 0;
-    el.style.setProperty('--d', `${Math.min(i * 0.07, 0.35)}s`);
-    count.set(el.parentElement, i + 1);
-  });
-  if (reduce || !('IntersectionObserver' in window)) {
-    reveals.forEach((el) => el.classList.add('visible'));
-  } else {
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
-    }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    reveals.forEach((el) => io.observe(el));
-  }
+/* ── Idioma: el español está en el HTML, el inglés en data-en ── */
+const ATTR = [['enLabel', 'aria-label'], ['enPh', 'placeholder'], ['enAlt', 'alt']];
+$$('[data-en]').forEach(e => { e.dataset.es = e.textContent; });
+ATTR.forEach(([d, a]) => $$('*').forEach(e => { if (d in e.dataset) e.dataset['es' + d.slice(2)] = e.getAttribute(a); }));
+function setLang(l) {
+  st.lang = l; document.documentElement.lang = l; document.title = TITLE[l];
+  $$('[data-en]').forEach(e => { e.textContent = e.dataset[l]; });
+  ATTR.forEach(([d, a]) => $$('*').forEach(e => { if (d in e.dataset) e.setAttribute(a, e.dataset[l + d.slice(2)]); }));
+  const b = $('#lang'); b.textContent = l === 'es' ? 'English' : 'Español'; b.lang = l === 'es' ? 'en' : 'es';
+  b.setAttribute('aria-label', l === 'es' ? 'Switch to English' : 'Cambiar a español');
+  fill(); sync(false);
+}
+$('#lang').onclick = () => { const l = st.lang === 'es' ? 'en' : 'es'; store.set('lang', l); setLang(l); };
 
-  /* Terminal del hero: líneas que aparecen una a una */
-  const lines = document.querySelectorAll('#term li');
-  const startTerm = () => {
-    if (reduce) lines.forEach((li) => li.classList.add('on'));
-    else lines.forEach((li, i) => setTimeout(() => li.classList.add('on'), 600 + i * 420));
-  };
+$('#biz').onchange = e => { st.biz = e.target.value; sync(true); if (st.biz === 'other') $('#other').focus(); };
+$('#need').onchange = e => { st.need = e.target.value; sync(true); };
+$('#name').oninput = e => { st.name = e.target.value.trim(); sync(false); };
+$('#other').oninput = e => { st.other = e.target.value.trim().toLowerCase(); sync(false); };
+$('#msg').oninput = () => { edited = true; };
+$('#chat').onsubmit = e => { e.preventDefault(); open(waLink($('#msg').value.trim() || message()), '_blank', 'noopener'); };
 
-  /* Intro de arranque: una vez por visita */
-  const root = document.documentElement;
-  const boot = document.getElementById('boot');
-  if (!root.classList.contains('booting') || !boot) {
-    boot?.remove();
-    startTerm();
-  } else {
-    scrollTo({ top: 0, behavior: 'instant' });
-    const body = document.getElementById('boot-body');
-    const U = '<span class="u">tadeo@portfolio</span><span class="p">:~$</span> ';
-    const script = [
-      { cmd: 'whoami' },
-      { out: 'Tadeo Sosa — desarrollo de producto con IA · Mendoza, AR' },
-      { cmd: 'ls proyectos/' },
-      { out: 'fidelia/   neon-bash-arena/   genesis-lab/   che-party/   che-deportes/' },
-      { cmd: './portfolio --iniciar' },
-      { out: 'cargando proyectos ........ ok' },
-      { out: 'conectando agentes de IA .. ok' },
-      { out: 'listo. bienvenido.', hi: true },
-    ];
-    const timers = [];
-    const wait = (ms) => new Promise((r) => timers.push(setTimeout(r, ms)));
-    let done = false;
-    const finish = () => {
-      if (done) return;
-      done = true;
-      timers.forEach(clearTimeout);
-      try { sessionStorage.setItem('ts-boot', '1'); } catch (e) {}
-      scrollTo({ top: 0, behavior: 'instant' });
-      boot.classList.add('off');
-      root.classList.remove('booting');
-      document.querySelectorAll('.hero .reveal').forEach((el) => el.classList.add('visible'));
-      startTerm();
-      setTimeout(() => boot.remove(), 700);
-      removeEventListener('keydown', onKey);
-    };
-    const onKey = (e) => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') finish(); };
-    addEventListener('keydown', onKey);
-    document.getElementById('boot-skip').addEventListener('click', finish);
-    boot.addEventListener('click', (e) => { if (e.target === boot) finish(); });
+const asked = new URLSearchParams(location.search).get('lang') || store.get('lang') || (navigator.language || 'es').slice(0, 2);
+setLang(asked === 'es' ? 'es' : asked === 'en' ? 'en' : 'es');
 
-    (async () => {
-      await wait(300);
-      for (const step of script) {
-        if (done) return;
-        const p = document.createElement('p');
-        if (step.cmd) {
-          p.className = 'cmd';
-          p.innerHTML = U;
-          const t = document.createElement('span');
-          const cur = document.createElement('i'); cur.className = 'cur';
-          p.append(t, cur);
-          body.append(p);
-          for (const ch of step.cmd) { if (done) return; t.textContent += ch; await wait(55); }
-          await wait(260);
-          cur.remove();
-        } else {
-          p.textContent = step.out;
-          if (step.hi) p.className = 'hi';
-          body.append(p);
-          await wait(170);
-        }
-      }
-      await wait(650);
-      finish();
-    })();
-  }
+/* ── Celular: plano primero, 3D apenas carga ── */
+const host = $('#stage'), flat = document.createElement('div');
+flat.className = 'flat'; flat.append(screen.canvas); host.append(flat);
+const paintFlat = () => { if (flat.isConnected && screen.draw()) requestAnimationFrame(paintFlat); };
+screen.on('change', paintFlat);
+screen.canvas.onclick = e => { const r = screen.canvas.getBoundingClientRect(); screen.tap((e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H); };
+paintFlat();
+const fonts = Promise.all([500, 600, 700, 800].map(w => document.fonts.load(`${w} 20px "Mona Sans"`))).catch(() => {});
+Promise.all([import('./scene.js'), Promise.race([fonts, new Promise(r => setTimeout(r, 2500))])]).then(([m]) => {
+  m.createScene(host, screen, { calm }); flat.remove(); sync(false);
+}).catch(err => { console.warn('Sin 3D, queda el celular plano:', err); paintFlat(); });
+fonts.then(() => screen.set({}, false));
 
-  /* Link activo del menú según la sección */
-  const links = [...document.querySelectorAll('.nav-links a')];
-  const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
-  const spy = new IntersectionObserver((entries) => entries.forEach((e) => {
-    if (!e.isIntersecting) return;
-    links.forEach((a) => a.classList.remove('active'));
-    byId.get(e.target.id)?.classList.add('active');
-  }), { rootMargin: '-45% 0px -50% 0px' });
-  byId.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
+/* Si nadie toca nada, la muestra hace una reserva sola, una única vez */
+if (!calm) {
+  const demo = setTimeout(() => screen.tap(W / 2, 757), 4200);
+  ['pointerdown', 'keydown', 'change', 'wheel'].forEach(ev => addEventListener(ev, () => clearTimeout(demo), { once: true, passive: true }));
+}
 
-  /* Videos: se reproducen solo cuando se ven */
-  const vids = document.querySelectorAll('video[data-autoplay]');
-  if (!reduce) {
-    const vio = new IntersectionObserver((entries) => entries.forEach((e) => {
-      const v = e.target;
-      if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
-    }), { threshold: 0.3 });
-    vids.forEach((v) => vio.observe(v));
-  }
-})();
+/* ── Reel: solo se reproduce a la vista ── */
+const vid = $('.panel-media video');
+if (vid && !calm) new IntersectionObserver(([e]) => { e.isIntersecting ? vid.play().catch(() => {}) : vid.pause(); }, { threshold: .4 }).observe(vid);

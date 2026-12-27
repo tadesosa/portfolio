@@ -1,9 +1,13 @@
-# Tadeo Sosa · Portfolio
+# Tadeo Sosa: página personal
 
-Portfolio de desarrollo de producto con IA. Sitio estático (HTML, CSS y JS sin dependencias) con estética de terminal.
+Sitio estático en español e inglés (HTML, CSS y JS, sin compilación). El visitante completa una frase y un celular 3D arma una app de ejemplo para su negocio; con eso se escribe solo el mensaje de WhatsApp.
 
-- `index.html`: contenido
-- `styles.css`: estilos (modo oscuro)
-- `main.js`: intro de arranque, animaciones y datos de contacto (`CONTACTO`)
+- `index.html`: contenido. El español está en el texto y el inglés en `data-en`.
+- `data.js`: rubros, colores, servicios y precios de ejemplo de la portada.
+- `main.js`: idioma, frase, mensaje y número de WhatsApp (`WHATSAPP`; también está en los links de `index.html`).
+- `screen.js`: la app que se ve en el celular, dibujada en un canvas.
+- `scene.js`: el celular 3D (Three.js). Si el equipo no soporta WebGL queda uno plano.
+- `vendor/three.js`: Three.js recortado a lo que se usa (licencia MIT).
 
 Para verlo en local: `python -m http.server` dentro de esta carpeta.
+Para abrirlo en un idioma fijo: `?lang=es` o `?lang=en`.
